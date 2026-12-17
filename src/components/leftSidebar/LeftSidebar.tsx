@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 // import photo4 from "../../assets/svg/photo_4.jpg"
 // import photo5 from "../../assets/svg/photo_5.jpg"
 // import photo6 from "../../assets/svg/photo_6.jpg"
-import photo7 from "../../assets/svg/photo_7.png";
+import photo7 from "../../assets/photo_7.png";
 
 export default function LeftSidebar() {
   const { t } = useTranslation("leftSidebar"); // 🗂 leftSidebar.json namespace
