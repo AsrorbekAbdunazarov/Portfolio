@@ -30,7 +30,6 @@ interface VisitorPayload {
     userAgent: string;
     timestamp: string;
 
-    address?: string;
     coordinates?: string;
     mapsUrl?: string;
 }
@@ -48,42 +47,29 @@ function getBrowserInfo() {
     };
 }
 
-async function getLocation() {
-    return new Promise<{
-        address: string;
-        coordinates: string;
-        mapsUrl: string;
-    }>((resolve) => {
-        if (!("geolocation" in navigator)) {
-            resolve({
-                address: "Geolocation not supported",
-                coordinates: "",
-                mapsUrl: "",
-            });
-            return;
-        }
+async function getLocation(): Promise<{
+    coordinates: string;
+    mapsUrl: string;
+} | null> {
+    if (!("geolocation" in navigator)) {
+        return null;
+    }
 
+    return new Promise((resolve) => {
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 const { latitude, longitude } = position.coords;
 
                 resolve({
-                    address: "",
                     coordinates: `${latitude}, ${longitude}`,
                     mapsUrl: `https://maps.google.com/?q=${latitude},${longitude}`,
                 });
             },
-            () => {
-                resolve({
-                    address: "Permission Denied",
-                    coordinates: "",
-                    mapsUrl: "",
-                });
-            },
+            () => resolve(null),
             {
                 enableHighAccuracy: true,
                 timeout: 10000,
-                maximumAge: 0,
+                maximumAge: 300000,
             }
         );
     });
@@ -95,14 +81,7 @@ async function buildPayload(
     timestamp: Date
 ): Promise<VisitorPayload> {
     const { browser, os, device } = getBrowserInfo();
-    const location =
-        event === "enter"
-            ? await getLocation()
-            : {
-                address: "",
-                coordinates: "",
-                mapsUrl: "",
-            };
+    const location = event === "enter" ? await getLocation() : null;
     const language = navigator.language || "unknown";
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
     const screen = `${window.screen.width}x${window.screen.height}`;
@@ -124,11 +103,13 @@ async function buildPayload(
         timestamp: timestamp.toLocaleString("en-GB", {
             timeZone: timezone,
         }),
-        address: location.address,
-        coordinates: location.coordinates,
-        mapsUrl: location.mapsUrl,
         online: navigator.onLine,
     };
+
+    if (location) {
+        payload.coordinates = location.coordinates;
+        payload.mapsUrl = location.mapsUrl;
+    }
 
     return payload;
 }

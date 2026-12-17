@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 // import photo3 from "../../assets/svg/photo_3.jpg"
 // import photo4 from "../../assets/svg/photo_4.jpg"
 // import photo5 from "../../assets/svg/photo_5.jpg"
-import photo6 from "../../assets/svg/photo_6.jpg"
+// import photo6 from "../../assets/svg/photo_6.jpg"
+import photo7 from "../../assets/svg/photo_7.png"
 
 export default function LeftSidebar() {
   const { t } = useTranslation("leftSidebar"); // 🗂 leftSidebar.json namespace
@@ -22,7 +23,7 @@ export default function LeftSidebar() {
       </div>
 
       <div className="leftSidebar__me">
-        <img src={photo6} alt="Abdunazarov Asrorbek — Frontend Developer Portfolio, Asror, Abdunazarov, Asrorbek, Asror Abdunazarov, Abdunazarov Asrorbek, Asrorbek Abdunazarov, Abdunazarov Asror" />
+        <img src={photo7} alt="Abdunazarov Asrorbek — Frontend Developer Portfolio, Asror, Abdunazarov, Asrorbek, Asror Abdunazarov, Abdunazarov Asrorbek, Asrorbek Abdunazarov, Abdunazarov Asror" />
       </div>
 
       <p className="leftSidebar__email">{t("email")}</p>
